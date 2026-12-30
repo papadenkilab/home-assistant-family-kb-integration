@@ -28,7 +28,7 @@ Content-Type: application/json
   `kb_status`, `kb_propose`, `kb_project_upsert`, `kb_activity_add`,
   `kb_attach`, `kb_attachments`, `kb_fetch` (file attachments up to
   10 MiB, base64 in JSON), `kb_proposals_pending`, `kb_approve`,
-  `kb_reject`. Approval operations are relayed but the add-on requires
+  `kb_reject`, `kb_deprecate`. Approval operations are relayed but the add-on requires
   the `kb:approve` scope, granted by an admin to one designated key
   only (approval substitution); everyone else gets `403` from the
   add-on. Attachment deletion and permission changes are not relayed;

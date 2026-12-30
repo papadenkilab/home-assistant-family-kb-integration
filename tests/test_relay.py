@@ -54,10 +54,11 @@ def relay(op="kb_search", user="user-a", body=b'{"query": "x"}', client=None):
 
 
 def test_allowlist_ops():
-    assert len(ALLOWED_OPS) == 16
+    assert len(ALLOWED_OPS) == 17
     assert {"kb_attach", "kb_attachments", "kb_fetch"} <= ALLOWED_OPS
     # approval substitution is relayed; the add-on enforces kb:approve
-    assert {"kb_proposals_pending", "kb_approve", "kb_reject"} <= ALLOWED_OPS
+    assert {"kb_proposals_pending", "kb_approve", "kb_reject",
+            "kb_deprecate"} <= ALLOWED_OPS
     assert "kb_attachment_delete" not in ALLOWED_OPS
     # permission changes are never relayed (Ingress admin only)
     assert "kb_set_key_scopes" not in ALLOWED_OPS

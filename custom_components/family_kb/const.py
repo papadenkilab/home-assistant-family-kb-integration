@@ -3,7 +3,7 @@
 DOMAIN = "family_kb"
 
 # Keep in sync with manifest.json version (checked by tests).
-INTEGRATION_VERSION = "1.1.3"
+INTEGRATION_VERSION = "1.1.4"
 
 CONF_ADDON_URL = "addon_url"
 CONF_ACTORS = "actors"
@@ -36,6 +36,7 @@ ALLOWED_OPS = frozenset(
         "kb_proposals_pending",
         "kb_approve",
         "kb_reject",
+        "kb_deprecate",
     }
 )
 

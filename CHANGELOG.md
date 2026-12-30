@@ -18,6 +18,12 @@
 
 # Changelog
 
+## 1.1.4
+
+- Relay `kb_deprecate` (manual expiry of duplicate/old records). The
+  add-on requires the `kb:approve` scope and a reason; everyone else
+  gets 403 from the add-on.
+
 ## 1.1.0
 
 - Relay attachment operations (`kb_attach`, `kb_attachments`,
