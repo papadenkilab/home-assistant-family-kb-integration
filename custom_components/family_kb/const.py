@@ -3,7 +3,7 @@
 DOMAIN = "family_kb"
 
 # Keep in sync with manifest.json version (checked by tests).
-INTEGRATION_VERSION = "1.1.2"
+INTEGRATION_VERSION = "1.1.3"
 
 CONF_ADDON_URL = "addon_url"
 CONF_ACTORS = "actors"
@@ -13,8 +13,11 @@ CONF_KB_KEY = "kb_key"
 
 DEFAULT_ADDON_URL = "http://127.0.0.1:8768"
 
-# Only these add-on operations are relayed. Approval and sync operations
-# are deliberately absent: approval happens in the add-on Ingress UI.
+# Only these add-on operations are relayed. Approval operations are
+# relayed but the add-on requires the kb:approve scope, which an admin
+# grants to one designated key only (approval substitution); everyone
+# else gets 403 from the add-on. Permission changes and sync are
+# deliberately absent.
 ALLOWED_OPS = frozenset(
     {
         "kb_search",
@@ -30,6 +33,9 @@ ALLOWED_OPS = frozenset(
         "kb_attach",
         "kb_attachments",
         "kb_fetch",
+        "kb_proposals_pending",
+        "kb_approve",
+        "kb_reject",
     }
 )
 

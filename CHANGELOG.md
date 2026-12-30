@@ -1,3 +1,10 @@
+## 1.1.3
+
+- Relay approval-substitution operations (`kb_proposals_pending`,
+  `kb_approve`, `kb_reject`). The add-on requires the `kb:approve`
+  scope, which an admin grants to one designated key only; everyone
+  else gets 403 from the add-on. Permission changes are not relayed.
+
 ## 1.1.2
 
 - Upstream HTTP errors (400 etc.) pass through with status and reason

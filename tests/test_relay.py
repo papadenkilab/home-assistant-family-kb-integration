@@ -54,10 +54,14 @@ def relay(op="kb_search", user="user-a", body=b'{"query": "x"}', client=None):
 
 
 def test_allowlist_ops():
-    assert len(ALLOWED_OPS) == 13
+    assert len(ALLOWED_OPS) == 16
     assert {"kb_attach", "kb_attachments", "kb_fetch"} <= ALLOWED_OPS
+    # approval substitution is relayed; the add-on enforces kb:approve
+    assert {"kb_proposals_pending", "kb_approve", "kb_reject"} <= ALLOWED_OPS
     assert "kb_attachment_delete" not in ALLOWED_OPS
-    assert "kb_approve" not in ALLOWED_OPS
+    # permission changes are never relayed (Ingress admin only)
+    assert "kb_set_key_scopes" not in ALLOWED_OPS
+    assert "kb_set_actor_status" not in ALLOWED_OPS
     assert not any(op.startswith("kb_sync_") for op in ALLOWED_OPS)
 
 
@@ -90,8 +94,8 @@ def test_unmapped_user_403():
 
 
 def test_non_allowlisted_ops_404():
-    for op in ("kb_approve", "kb_reject", "kb_proposals_pending", "kb_sync_pull",
-               "kb_attachment_delete", "kb_project_delete", "x"):
+    for op in ("kb_sync_pull", "kb_attachment_delete", "kb_project_delete",
+               "kb_set_key_scopes", "kb_set_actor_status", "x"):
         status, _, client = relay(op=op)
         assert status == 404, op
         assert client.calls == []
@@ -148,3 +152,18 @@ def test_status_carries_integration_version():
     status, resp, _ = relay(op="kb_search",
                             client=FakeClient(200, b'{"results": []}'))
     assert "integration_version" not in json.loads(resp)
+
+
+def test_approval_ops_relayed_with_actor_key():
+    # kb_approve reaches the add-on with the mapped actor's key; whether
+    # it succeeds depends on that key's kb:approve scope (add-on side).
+    for op in ("kb_proposals_pending", "kb_approve", "kb_reject"):
+        status, _, client = relay(op=op, body=b'{"proposal_id": "p1"}')
+        assert status == 200, op
+        assert client.calls[0][0].endswith("/api/" + op)
+        assert client.calls[0][1]["Authorization"] == "Bearer kb_test_a"
+    # a 403 from the add-on (no kb:approve scope) passes through as 403
+    status, resp, _ = relay(
+        op="kb_approve",
+        client=FakeClient(403, b'{"error": "403: scope missing"}'))
+    assert status == 403

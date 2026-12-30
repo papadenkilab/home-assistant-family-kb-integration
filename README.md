@@ -27,9 +27,12 @@ Content-Type: application/json
   `kb_list_recent`, `kb_projects`, `kb_project_get`, `kb_activity`,
   `kb_status`, `kb_propose`, `kb_project_upsert`, `kb_activity_add`,
   `kb_attach`, `kb_attachments`, `kb_fetch` (file attachments up to
-  10 MiB, base64 in JSON). Approval and attachment deletion are not
-  relayed; they stay in the add-on Ingress UI. Unmapped HA users get
-  `403`.
+  10 MiB, base64 in JSON), `kb_proposals_pending`, `kb_approve`,
+  `kb_reject`. Approval operations are relayed but the add-on requires
+  the `kb:approve` scope, granted by an admin to one designated key
+  only (approval substitution); everyone else gets `403` from the
+  add-on. Attachment deletion and permission changes are not relayed;
+  they stay in the add-on Ingress UI. Unmapped HA users get `403`.
 - Request bodies are capped at 15 MiB (sized for a 10 MiB attachment);
   the upstream timeout is 120 s.
 
