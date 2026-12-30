@@ -1,3 +1,8 @@
+## 1.1.1
+
+- `kb_status` responses now carry `integration_version`, so clients
+  can tell whether the running integration is current.
+
 # Changelog
 
 ## 1.1.0

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from typing import Any, Awaitable, Callable
 
-from .const import ALLOWED_OPS, MAX_BODY_BYTES
+from .const import ALLOWED_OPS, INTEGRATION_VERSION, MAX_BODY_BYTES
 
 # client(url, headers, body_bytes) -> (status, body_bytes)
 UpstreamClient = Callable[[str, dict[str, str], bytes], Awaitable[tuple[int, bytes]]]
@@ -83,4 +83,13 @@ async def handle_relay(
         return _error(502, "502: Family KB add-on unreachable")
     if not response_body:
         response_body = b"{}"
+    if op == "kb_status" and status == 200:
+        # Let clients check whether the running integration is current.
+        try:
+            parsed = json.loads(response_body)
+        except ValueError:
+            parsed = None
+        if isinstance(parsed, dict):
+            parsed["integration_version"] = INTEGRATION_VERSION
+            response_body = json.dumps(parsed, ensure_ascii=False).encode()
     return status, response_body

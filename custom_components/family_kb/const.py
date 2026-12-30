@@ -2,6 +2,9 @@
 
 DOMAIN = "family_kb"
 
+# Keep in sync with manifest.json version (checked by tests).
+INTEGRATION_VERSION = "1.1.1"
+
 CONF_ADDON_URL = "addon_url"
 CONF_ACTORS = "actors"
 CONF_HA_USER_ID = "ha_user_id"

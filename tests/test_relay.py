@@ -126,3 +126,21 @@ def test_resolve_actor():
     assert resolve_actor(ACTORS, "nobody") is None
     assert resolve_actor([], "user-a") is None
     assert resolve_actor(ACTORS, None) is None
+
+
+def test_status_carries_integration_version():
+    from family_kb.const import INTEGRATION_VERSION
+    status, resp, _ = relay(op="kb_status",
+                            client=FakeClient(200, b'{"version": "1.0.7"}'))
+    assert status == 200
+    data = json.loads(resp)
+    assert data["version"] == "1.0.7"
+    assert data["integration_version"] == INTEGRATION_VERSION
+    # constant must match manifest.json
+    manifest = os.path.join(ROOT, "family_kb", "manifest.json")
+    with open(manifest, encoding="utf-8") as f:
+        assert json.load(f)["version"] == INTEGRATION_VERSION
+    # other ops are passed through untouched
+    status, resp, _ = relay(op="kb_search",
+                            client=FakeClient(200, b'{"results": []}'))
+    assert "integration_version" not in json.loads(resp)
