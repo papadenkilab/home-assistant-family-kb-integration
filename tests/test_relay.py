@@ -107,9 +107,12 @@ def test_body_validation():
 
 
 def test_upstream_status_passthrough():
-    status, resp, _ = relay(client=FakeClient(409, b'{"error": "conflict"}'))
-    assert status == 409
-    assert json.loads(resp)["error"] == "conflict"
+    # upstream HTTP errors pass through untouched, never become 502
+    for code in (400, 403, 404, 409, 500):
+        status, resp, _ = relay(
+            client=FakeClient(code, b'{"error": "reason here"}'))
+        assert status == code
+        assert json.loads(resp)["error"] == "reason here"
 
 
 def test_upstream_failure_502():
@@ -118,6 +121,7 @@ def test_upstream_failure_502():
 
     status, resp, _ = relay(client=boom)
     assert status == 502
+    assert b"ConnectionError" in resp
     assert b"kb_test" not in resp
 
 

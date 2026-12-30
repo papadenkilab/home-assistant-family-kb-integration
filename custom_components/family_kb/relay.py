@@ -79,8 +79,9 @@ async def handle_relay(
     )
     try:
         status, response_body = await client(url, headers, payload)
-    except Exception:  # noqa: BLE001 - surfaced as 502 without details
-        return _error(502, "502: Family KB add-on unreachable")
+    except Exception as e:  # noqa: BLE001 - only connection failures are 502;
+        # upstream HTTP errors (400 etc.) pass through above untouched.
+        return _error(502, f"502: Family KB add-on unreachable ({type(e).__name__})")
     if not response_body:
         response_body = b"{}"
     if op == "kb_status" and status == 200:

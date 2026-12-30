@@ -1,3 +1,9 @@
+## 1.1.2
+
+- Upstream HTTP errors (400 etc.) pass through with status and reason
+  unchanged (already the case; now covered by tests). Only connection
+  failures become 502, and the message names the exception type.
+
 ## 1.1.1
 
 - `kb_status` responses now carry `integration_version`, so clients
