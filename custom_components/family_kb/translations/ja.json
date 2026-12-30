@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family KB",
+        "description": "アドオンURLと最初のactor対応（HAユーザー→コードネーム＋Family KB APIキー）。キーは先にアドオンのIngress画面で発行してください。",
+        "data": {
+          "addon_url": "アドオンURL",
+          "ha_user_id": "HAユーザー",
+          "codename": "コードネーム",
+          "kb_key": "Family KB APIキー"
+        }
+      }
+    },
+    "error": {
+      "actor_required": "Codename and API key are required."
+    },
+    "abort": {
+      "single_instance_allowed": "Only a single Family KB integration is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family KB",
+        "menu_options": {
+          "add_actor": "actorを追加",
+          "remove_actor": "actorを削除",
+          "addon_url": "アドオンURLを変更"
+        }
+      },
+      "add_actor": {
+        "title": "actorを追加",
+        "data": {
+          "ha_user_id": "HAユーザー",
+          "codename": "コードネーム",
+          "kb_key": "Family KB APIキー"
+        }
+      },
+      "remove_actor": {
+        "title": "actorを削除",
+        "data": {
+          "ha_user_id": "削除するactor"
+        }
+      },
+      "addon_url": {
+        "title": "アドオンURL",
+        "data": {
+          "addon_url": "アドオンURL"
+        }
+      }
+    },
+    "error": {
+      "actor_required": "Codename and API key are required.",
+      "user_already_mapped": "This Home Assistant user is already mapped."
+    }
+  }
+}

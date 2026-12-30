@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family KB",
+        "description": "Add-on URL and the first actor mapping (Home Assistant user -> codename + Family KB API key). Issue the key in the add-on Ingress UI first.",
+        "data": {
+          "addon_url": "Add-on URL",
+          "ha_user_id": "Home Assistant user",
+          "codename": "Codename",
+          "kb_key": "Family KB API key"
+        }
+      }
+    },
+    "error": {
+      "actor_required": "Codename and API key are required."
+    },
+    "abort": {
+      "single_instance_allowed": "Only a single Family KB integration is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family KB",
+        "menu_options": {
+          "add_actor": "Add actor",
+          "remove_actor": "Remove actor",
+          "addon_url": "Change add-on URL"
+        }
+      },
+      "add_actor": {
+        "title": "Add actor",
+        "data": {
+          "ha_user_id": "Home Assistant user",
+          "codename": "Codename",
+          "kb_key": "Family KB API key"
+        }
+      },
+      "remove_actor": {
+        "title": "Remove actor",
+        "data": {
+          "ha_user_id": "Actor to remove"
+        }
+      },
+      "addon_url": {
+        "title": "Add-on URL",
+        "data": {
+          "addon_url": "Add-on URL"
+        }
+      }
+    },
+    "error": {
+      "actor_required": "Codename and API key are required.",
+      "user_already_mapped": "This Home Assistant user is already mapped."
+    }
+  }
+}
