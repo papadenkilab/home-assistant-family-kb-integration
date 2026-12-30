@@ -24,8 +24,12 @@ ALLOWED_OPS = frozenset(
         "kb_propose",
         "kb_project_upsert",
         "kb_activity_add",
+        "kb_attach",
+        "kb_attachments",
+        "kb_fetch",
     }
 )
 
-MAX_BODY_BYTES = 1024 * 1024
-UPSTREAM_TIMEOUT_SECONDS = 30
+# Sized for kb_attach: a 10 MiB file is ~13.4 MiB of base64 JSON.
+MAX_BODY_BYTES = 15 * 1024 * 1024
+UPSTREAM_TIMEOUT_SECONDS = 120

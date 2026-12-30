@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Relay attachment operations (`kb_attach`, `kb_attachments`,
+  `kb_fetch`) for add-on v1.0.6 file attachments. Request body cap
+  raised to 15 MiB and upstream timeout to 120 s so a 10 MiB file
+  (base64) fits. Attachment deletion is not relayed (Ingress only).
+
 ## 1.0.0
 
 - Initial release: authenticated relay view `POST /api/family_kb/{op}`

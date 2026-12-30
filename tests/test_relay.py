@@ -53,8 +53,10 @@ def relay(op="kb_search", user="user-a", body=b'{"query": "x"}', client=None):
     return status, resp, client
 
 
-def test_allowlist_has_exactly_ten_ops():
-    assert len(ALLOWED_OPS) == 10
+def test_allowlist_ops():
+    assert len(ALLOWED_OPS) == 13
+    assert {"kb_attach", "kb_attachments", "kb_fetch"} <= ALLOWED_OPS
+    assert "kb_attachment_delete" not in ALLOWED_OPS
     assert "kb_approve" not in ALLOWED_OPS
     assert not any(op.startswith("kb_sync_") for op in ALLOWED_OPS)
 
@@ -88,7 +90,8 @@ def test_unmapped_user_403():
 
 
 def test_non_allowlisted_ops_404():
-    for op in ("kb_approve", "kb_reject", "kb_proposals_pending", "kb_sync_pull", "x"):
+    for op in ("kb_approve", "kb_reject", "kb_proposals_pending", "kb_sync_pull",
+               "kb_attachment_delete", "kb_project_delete", "x"):
         status, _, client = relay(op=op)
         assert status == 404, op
         assert client.calls == []

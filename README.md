@@ -25,10 +25,13 @@ Content-Type: application/json
   with that actor's Family KB key. The HA token is never forwarded.
 - Only an allowlist of operations is relayed: `kb_search`, `kb_get`,
   `kb_list_recent`, `kb_projects`, `kb_project_get`, `kb_activity`,
-  `kb_status`, `kb_propose`, `kb_project_upsert`, `kb_activity_add`.
-  Approval operations are not relayed; approval stays in the add-on
-  Ingress UI. Unmapped HA users get `403`.
-- Request bodies are capped at 1 MiB; the upstream timeout is 30 s.
+  `kb_status`, `kb_propose`, `kb_project_upsert`, `kb_activity_add`,
+  `kb_attach`, `kb_attachments`, `kb_fetch` (file attachments up to
+  10 MiB, base64 in JSON). Approval and attachment deletion are not
+  relayed; they stay in the add-on Ingress UI. Unmapped HA users get
+  `403`.
+- Request bodies are capped at 15 MiB (sized for a 10 MiB attachment);
+  the upstream timeout is 120 s.
 
 ## Setup
 
